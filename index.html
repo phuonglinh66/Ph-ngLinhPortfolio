@@ -1,0 +1,2084 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Phương Linh Portfolio</title>
+    <!-- Google Fonts hỗ trợ tiếng Việt hoàn hảo -->
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --primary-glow: rgba(165, 180, 252, 0.25);
+            --text-main: #f8fafc;
+            --text-muted: #cbd5e1; /* Sáng hơn màu cũ */
+            --accent: #f1f5f9;
+            --cosmic-purple: #d8b4fe; /* Tươi sáng hơn */
+            --cosmic-blue: #a5b4fc; /* Tươi sáng hơn */
+            --accent-glow: rgba(165, 180, 252, 0.45);
+            --card-bg: rgba(30, 41, 59, 0.55); /* Lớp nền sáng hơn */
+            --card-border: rgba(255, 255, 255, 0.15); /* Viền rõ nét hơn */
+            --glass-blur: blur(24px);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            /* Giảm độ tối lớp phủ xuống 65% để làm lộ dải màu sáng của back.jpg */
+            background-image: linear-gradient(rgba(15, 23, 42, 0.65), rgba(20, 27, 45, 0.65)), url('back.jpg');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            color: var(--text-main);
+            font-family: 'Be Vietnam Pro', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            overflow-x: hidden;
+            line-height: 1.8;
+        }
+
+        /* Ambient Glowing Nebulae */
+        .nebula {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.22;
+            pointer-events: none;
+            z-index: -2;
+            animation: pulseNebula 8s infinite alternate ease-in-out;
+        }
+
+        .nebula-1 {
+            top: 15%;
+            left: 10%;
+            width: 450px;
+            height: 450px;
+            background: radial-gradient(circle, var(--cosmic-purple) 0%, transparent 70%);
+        }
+
+        .nebula-2 {
+            bottom: 20%;
+            right: 10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, var(--cosmic-blue) 0%, transparent 70%);
+        }
+
+        @keyframes pulseNebula {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.18; }
+            100% { transform: scale(1.15) translate(20px, -20px); opacity: 0.28; }
+        }
+
+        /* Animated Starfield */
+        #starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        /* Scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: rgba(165, 180, 252, 0.35);
+            border-radius: 3px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(165, 180, 252, 0.6);
+        }
+
+        /* Layout Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Navigation Bar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            border-bottom: 1px solid var(--card-border);
+            transition: all 0.3s ease;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 0;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: #fff;
+            text-decoration: none;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo i {
+            color: var(--cosmic-blue);
+            text-shadow: 0 0 15px var(--cosmic-blue);
+            animation: pulse 2.5s infinite alternate;
+        }
+
+        nav {
+            display: flex;
+            align-items: center;
+            gap: 2.2rem;
+        }
+
+        nav a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--text-main);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--cosmic-blue), var(--cosmic-purple));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        .btn-drive {
+            background: linear-gradient(135deg, rgba(165, 180, 252, 0.25), rgba(216, 180, 254, 0.25));
+            border: 1px solid rgba(165, 180, 252, 0.4);
+            padding: 0.65rem 1.4rem;
+            border-radius: 50px;
+            color: #fff;
+            font-size: 0.9rem;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            box-shadow: 0 4px 15px rgba(165, 180, 252, 0.15);
+        }
+
+        .btn-drive:hover {
+            background: linear-gradient(135deg, var(--cosmic-blue), var(--cosmic-purple));
+            border-color: transparent;
+            color: var(--bg-color);
+            box-shadow: 0 8px 25px rgba(165, 180, 252, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero / About Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 8rem 0 4rem 0;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .hero-visual {
+            display: flex;
+            justify-content: center;
+            position: relative;
+        }
+
+        .avatar-wrapper {
+            position: relative;
+            width: 320px;
+            height: 320px;
+            border-radius: 50%;
+            padding: 6px;
+            background: linear-gradient(135deg, var(--cosmic-blue), var(--cosmic-purple), transparent);
+            box-shadow: 0 10px 40px rgba(165, 180, 252, 0.3);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .avatar-img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #1e293b;
+        }
+
+        .hero-info {
+            display: flex;
+            flex-direction: column;
+            gap: 1.2rem;
+        }
+
+        .badge {
+            align-self: flex-start;
+            background: rgba(165, 180, 252, 0.2);
+            border: 1px solid rgba(165, 180, 252, 0.35);
+            padding: 0.4rem 1.1rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #fff;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+            box-shadow: 0 0 12px rgba(165, 180, 252, 0.2);
+        }
+
+        .hero-info h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.6rem;
+            font-weight: 700;
+            line-height: 1.2;
+            background: linear-gradient(135deg, #ffffff 40%, var(--cosmic-blue) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255,255,255,0.1);
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        .hero-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+            padding: 1.5rem 0;
+            border-top: 1px solid var(--card-border);
+            border-bottom: 1px solid var(--card-border);
+        }
+
+        .meta-item {
+            display: flex;
+            flex-direction: column;
+            gap: 0.3rem;
+        }
+
+        .meta-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .meta-value {
+            font-size: 1rem;
+            font-weight: 500;
+            color: #fff;
+        }
+
+        /* Portfolio Goals Section */
+        .goals-section {
+            padding: 6rem 0;
+            background: linear-gradient(180deg, transparent, rgba(30, 41, 59, 0.3), transparent);
+        }
+
+        .goals-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .goal-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            transition: all 0.3s ease;
+        }
+
+        .goal-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(165, 180, 252, 0.35);
+            box-shadow: 0 15px 35px rgba(165, 180, 252, 0.15);
+        }
+
+        .goal-icon {
+            font-size: 2.2rem;
+            color: var(--cosmic-purple);
+            text-shadow: 0 0 10px var(--cosmic-purple);
+            margin-bottom: 1.5rem;
+        }
+
+        .goal-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .goal-card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 300;
+        }
+
+        /* Global Section Title */
+        .section-title {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-title h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #fff;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-title p {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .section-title::after {
+            content: '✦';
+            display: block;
+            margin: 1.2rem auto 0 auto;
+            color: var(--cosmic-purple);
+            font-size: 1.2rem;
+            opacity: 0.8;
+            text-shadow: 0 0 10px var(--cosmic-purple);
+        }
+
+        /* Projects Section */
+        .projects-section {
+            padding: 6rem 0;
+        }
+
+        .drive-callout {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid var(--card-border);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            padding: 3rem;
+            border-radius: 24px;
+            text-align: center;
+            margin-bottom: 5rem;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .drive-callout h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .drive-callout p {
+            color: var(--text-muted);
+            max-width: 650px;
+            margin: 0 auto 2rem auto;
+            font-weight: 300;
+        }
+
+        .tasks-stack {
+            display: flex;
+            flex-direction: column;
+            gap: 4rem;
+        }
+
+        .task-block {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 3.5rem;
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            position: relative;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+        }
+
+        .task-header-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 1.5rem;
+        }
+
+        .task-title-group h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #fff;
+        }
+
+        .task-title-group .task-badge {
+            font-size: 0.85rem;
+            color: var(--cosmic-blue);
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+            margin-bottom: 0.5rem;
+            display: block;
+            font-weight: 600;
+        }
+
+        .task-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.5rem;
+            font-weight: 700;
+            color: rgba(255, 255, 255, 0.08);
+            line-height: 1;
+            text-shadow: 0 0 15px rgba(255,255,255,0.05);
+        }
+
+        .task-grid-summary {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            margin-bottom: 2.5rem;
+        }
+
+        .summary-column h4 {
+            font-size: 1rem;
+            color: var(--cosmic-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .summary-column p {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+        }
+
+        /* Task 1 Interactive File Tree and Stepper */
+        .task1-container {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .file-tree-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .file-tree-card h4 {
+            font-size: 1rem;
+            color: var(--cosmic-blue);
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .tree-node {
+            margin-left: 1.5rem;
+            position: relative;
+            font-family: monospace;
+            font-size: 0.9rem;
+            line-height: 2;
+        }
+
+        .tree-node i {
+            margin-right: 6px;
+        }
+
+        .tree-root {
+            margin-left: 0;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        .tree-folder {
+            color: #fbbf24; /* Vàng rực rỡ hơn */
+        }
+
+        .tree-file {
+            color: var(--text-muted);
+        }
+
+        .tree-node::before {
+            content: '';
+            position: absolute;
+            left: -12px;
+            top: 0;
+            bottom: 10px;
+            width: 1px;
+            border-left: 1px dashed rgba(255, 255, 255, 0.25);
+        }
+
+        .stepper-container {
+            background: rgba(30, 41, 59, 0.45);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .stepper-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-indicator {
+            font-size: 0.9rem;
+            color: var(--cosmic-purple);
+            font-weight: 600;
+        }
+
+        .step-content h5 {
+            font-size: 1.2rem;
+            margin-bottom: 0.8rem;
+            color: #fff;
+        }
+
+        .step-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .step-mockup {
+            background: #090d16;
+            border-radius: 12px;
+            padding: 1rem;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: #34d399;
+            border-left: 3px solid var(--cosmic-blue);
+            margin-bottom: 1.5rem;
+        }
+
+        .stepper-controls {
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .btn-step {
+            background: rgba(255,255,255,0.08);
+            border: 1px solid var(--card-border);
+            color: #fff;
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .btn-step:hover:not(:disabled) {
+            background: var(--cosmic-blue);
+            color: var(--bg-color);
+            box-shadow: 0 0 15px rgba(165, 180, 252, 0.4);
+        }
+
+        .btn-step:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        /* Task 2 Database Table */
+        .table-container {
+            overflow-x: auto;
+            border-radius: 16px;
+            border: 1px solid var(--card-border);
+            background: rgba(30, 41, 59, 0.4);
+            margin-top: 2rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+            font-size: 0.9rem;
+        }
+
+        th {
+            background: rgba(15, 23, 42, 0.7);
+            padding: 1.2rem 1.5rem;
+            color: var(--cosmic-blue);
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 1.2rem 1.5rem;
+            border-bottom: 1px solid var(--card-border);
+            color: var(--text-muted);
+            vertical-align: top;
+        }
+
+        tr:hover td {
+            background: rgba(255,255,255,0.03);
+            color: #fff;
+        }
+
+        .td-summary {
+            font-size: 0.85rem;
+            max-width: 250px;
+            line-height: 1.6;
+        }
+
+        .rating-star {
+            color: #fbbf24;
+        }
+
+        .btn-table-link {
+            color: var(--cosmic-blue);
+            text-decoration: none;
+            word-break: break-all;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .btn-table-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Task 3 Interactive Compare Tabs & Chat Sim */
+        .prompt-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            border-bottom: 1px solid var(--card-border);
+            padding-bottom: 1rem;
+            overflow-x: auto;
+        }
+
+        .tab-trigger {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: all 0.2s;
+            white-space: nowrap;
+        }
+
+        .tab-trigger.active {
+            color: var(--cosmic-blue);
+            font-weight: 600;
+            border-bottom: 2px solid var(--cosmic-blue);
+        }
+
+        .compare-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .compare-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .compare-card.advanced {
+            border-color: rgba(192, 132, 252, 0.45);
+            background: rgba(192, 132, 252, 0.04);
+        }
+
+        .compare-card h6 {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .compare-card.basic h6 { color: #cbd5e1; }
+        .compare-card.improved h6 { color: var(--cosmic-blue); }
+        .compare-card.advanced h6 { color: var(--cosmic-purple); }
+
+        .compare-prompt {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-style: italic;
+        }
+
+        .compare-eval h7 {
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            color: #fff;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .compare-eval ul {
+            list-style-type: none;
+        }
+
+        .compare-eval ul li {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 0.4rem;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .compare-eval ul li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--cosmic-blue);
+        }
+
+        /* Task 4 Process Timeline */
+        .task4-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1fr;
+            gap: 3rem;
+            margin-top: 2.5rem;
+        }
+
+        .collaboration-map {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .tool-node {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 1.8rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .tool-node:hover {
+            border-color: rgba(165, 180, 252, 0.35);
+            transform: translateX(5px);
+            box-shadow: 0 4px 20px rgba(165, 180, 252, 0.1);
+        }
+
+        .tool-node i {
+            font-size: 2.2rem;
+            color: var(--cosmic-blue);
+            margin-top: 0.2rem;
+        }
+
+        .tool-node h5 {
+            font-size: 1.15rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .tool-node p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+            font-weight: 300;
+        }
+
+        .collaboration-details {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .collaboration-details h4 {
+            font-size: 1.1rem;
+            color: var(--cosmic-purple);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-weight: 600;
+        }
+
+        .collab-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.85rem;
+        }
+
+        .collab-table th {
+            padding: 0.6rem;
+            font-size: 0.75rem;
+        }
+
+        .collab-table td {
+            padding: 0.8rem 0.6rem;
+            border-bottom: 1px dashed rgba(255,255,255,0.08);
+        }
+
+        /* Task 5 Timeline & Detail Workflow */
+        .pipeline-flow {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+            position: relative;
+        }
+
+        .pipeline-card {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .pipeline-card.human {
+            border-color: rgba(192, 132, 252, 0.45);
+            background: rgba(192, 132, 252, 0.05);
+        }
+
+        .pipeline-card h5 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--cosmic-blue);
+        }
+
+        .pipeline-card.human h5 {
+            color: var(--cosmic-purple);
+        }
+
+        .pipeline-card p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .deep-case-study {
+            background: rgba(30, 41, 59, 0.4);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2.5rem;
+            margin-top: 2rem;
+        }
+
+        .deep-case-study h4 {
+            font-size: 1.15rem;
+            color: #fff;
+            margin-bottom: 1.5rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            border-left: 3px solid var(--cosmic-purple);
+            padding-left: 10px;
+        }
+
+        .study-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+
+        .study-box h5 {
+            font-size: 1rem;
+            color: var(--cosmic-blue);
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .study-box p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-weight: 300;
+        }
+
+        /* Task 6 Code of Conduct Grid */
+        .principles-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .principle-item {
+            background: rgba(30, 41, 59, 0.5);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            padding: 1.5rem;
+            display: flex;
+            gap: 1rem;
+        }
+
+        .principle-num {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            color: var(--cosmic-blue);
+            font-weight: 700;
+            line-height: 1;
+        }
+
+        .principle-body h5 {
+            font-size: 1rem;
+            margin-bottom: 0.4rem;
+            color: #fff;
+            font-weight: 600;
+        }
+
+        .principle-body p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        /* Deep Reflections / Summary Section */
+        .reflection-section {
+            padding: 6rem 0;
+        }
+
+        .reflection-wrapper {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 32px;
+            padding: 4rem;
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+        }
+
+        .reflection-content h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.4rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+
+        .reflection-subgrid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .reflection-card {
+            background: rgba(30, 41, 59, 0.45);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 2rem;
+        }
+
+        .reflection-card h4 {
+            font-size: 1.1rem;
+            color: var(--cosmic-blue);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-weight: 600;
+        }
+
+        .reflection-card ul {
+            list-style-type: none;
+        }
+
+        .reflection-card ul li {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            margin-bottom: 0.8rem;
+            position: relative;
+            padding-left: 18px;
+            font-weight: 300;
+        }
+
+        .reflection-card ul li::before {
+            content: '✦';
+            position: absolute;
+            left: 0;
+            color: var(--cosmic-purple);
+            font-size: 0.75rem;
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(15, 23, 42, 0.95);
+            border-top: 1px solid var(--card-border);
+            padding: 4rem 0;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-heart {
+            color: #f43f5e;
+            animation: heartBeat 1.5s infinite;
+            display: inline-block;
+        }
+
+        /* Scroll To Top */
+        .btn-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            backdrop-filter: var(--glass-blur);
+            -webkit-backdrop-filter: var(--glass-blur);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+            z-index: 999;
+        }
+
+        .btn-top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .btn-top:hover {
+            background: var(--cosmic-blue);
+            color: var(--bg-color);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px var(--accent-glow);
+        }
+
+        /* Animations */
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-12px) rotate(1deg); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 0.8; }
+            100% { transform: scale(1.1); opacity: 1; }
+        }
+
+        @keyframes heartBeat {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.15); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero-grid {
+                grid-template-columns: 1fr;
+                gap: 4rem;
+                text-align: center;
+            }
+
+            .avatar-wrapper {
+                width: 260px;
+                height: 260px;
+            }
+
+            .hero-info h1 {
+                font-size: 2.8rem;
+            }
+
+            .hero-info .badge {
+                align-self: center;
+            }
+
+            .goals-grid, .reflection-subgrid {
+                grid-template-columns: 1fr;
+            }
+
+            .task1-container, .task-grid-summary, .compare-grid, .task4-grid, .pipeline-flow, .study-grid, .principles-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            nav {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(15, 23, 42, 0.95);
+                backdrop-filter: var(--glass-blur);
+                border-bottom: 1px solid var(--card-border);
+                padding: 2rem;
+                gap: 1.5rem;
+            }
+
+            nav.show {
+                display: flex;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="nebula nebula-1"></div>
+    <div class="nebula nebula-2"></div>
+    <canvas id="starfield"></canvas>
+
+    <!-- Header Navigation -->
+    <header id="header">
+        <div class="container nav-container">
+            <a href="#" class="logo">
+                <i class="fa-solid fa-star"></i>
+                <span>PhuongLinh.</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+            <nav id="navbar">
+                <a href="#about" class="active">Giới Thiệu</a>
+                <a href="#goals">Mục Tiêu</a>
+                <a href="#projects">Sản Phẩm</a>
+                <a href="#reflection">Tổng Kết</a>
+                <a href="https://drive.google.com/drive/folders/1RUFVadalCAWkFSZ28Xu3bCfkDKyb_vDg?usp=drive_link" target="_blank" class="btn-drive">
+                    <i class="fa-brands fa-google-drive"></i> Xem bài tập trên GG Drive
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero / About Section -->
+    <section class="hero" id="about">
+        <div class="container hero-grid">
+            <div class="hero-visual">
+                <div class="avatar-wrapper">
+                    <img src="Hình 1.jpg" alt="Nguyễn Phương Linh" class="avatar-img">
+                </div>
+            </div>
+            <div class="hero-info">
+                <span class="badge">E-Portfolio Dự Án Cá Nhân</span>
+                <h1>Nguyễn Phương Linh</h1>
+                <p class="hero-desc">
+                    Chào mừng bạn đến với góc nhỏ của mình! Mình là Nguyễn Phương Linh, hiện là sinh viên chuyên ngành Ngôn ngữ và Văn hoá Trung Quốc tại Đại học Ngoại ngữ - ĐHQGHN. Trang portfolio này là nơi lưu giữ tất cả các sản phẩm số, nhật ký nghiên cứu, và nỗ lực rèn luyện của mình trong hành trình khám phá thế giới số hóa đầy kỳ diệu.
+                </p>
+                <div class="hero-meta">
+                    <div class="meta-item">
+                        <span class="meta-label">Mã sinh viên</span>
+                        <span class="meta-value">25041696</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Chuyên ngành đào tạo</span>
+                        <span class="meta-value">Ngôn ngữ Trung Quốc - ULIS</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Học phần thực hiện</span>
+                        <span class="meta-value">Nhập môn công nghệ số & AI</span>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-label">Trường đại học</span>
+                        <span class="meta-value">Đại học Ngoại ngữ - ĐHQGHN</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Goals Section -->
+    <section class="goals-section" id="goals">
+        <div class="container">
+            <div class="section-title">
+                <h2>Mục Tiêu Portfolio</h2>
+                <p>Một không gian số chuyên nghiệp dùng để kết nối, học hỏi và thể hiện các thành tích thực tế một cách nghiêm túc.</p>
+            </div>
+            <div class="goals-grid">
+                <div class="goal-card">
+                    <div class="goal-icon"><i class="fa-solid fa-cubes"></i></div>
+                    <h3>Hệ Thống Hóa Kiến Thức</h3>
+                    <p>Đúc kết toàn bộ chuỗi tri thức, kỹ năng công nghệ thực tiễn đã tiếp thu được qua học phần. Nhìn lại hành trình tự học và nghiên cứu khoa học có hệ thống.</p>
+                </div>
+                <div class="goal-card">
+                    <div class="goal-icon"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Chứng Minh Năng Lực Số</h3>
+                    <p>Khẳng định năng lực cá nhân trong việc ứng dụng các mô hình AI tạo sinh, kỹ năng cộng tác từ xa và giải quyết vấn đề bằng công cụ kỹ thuật số hiện đại.</p>
+                </div>
+                <div class="goal-card">
+                    <div class="goal-icon"><i class="fa-solid fa-compass"></i></div>
+                    <h3>Hồ Sơ Sáng Tạo Tương Lai</h3>
+                    <p>Kiến tạo một cuốn nhật ký năng lực mở, sẵn sàng làm bệ phóng vững chắc cho các cơ hội thực tập, xin học bổng và phát triển nghiên cứu học thuật cao hơn.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section class="projects-section" id="projects">
+        <div class="container">
+            <div class="section-title">
+                <h2>Sản Phẩm Đạt Được</h2>
+                <p>Khám phá 6 nhiệm vụ thực hành chuyên sâu phản chiếu quá trình làm việc độc lập và kỹ năng sáng tạo có trách nhiệm.</p>
+            </div>
+
+            <!-- Drive Callout in Middle of Section -->
+            <div class="drive-callout">
+                <h3>Thư Mục Google Drive Bài Tập</h3>
+                <p>Kính mời bạn ghé thăm thư mục lưu trữ minh chứng chính thức, chứa toàn bộ báo cáo văn bản gốc (PDF) và ảnh thực hành nguyên vẹn của mình.</p>
+                <a href="https://drive.google.com/drive/folders/1RUFVadalCAWkFSZ28Xu3bCfkDKyb_vDg?usp=drive_link" target="_blank" class="btn-drive">
+                    <i class="fa-brands fa-google-drive"></i> Truy cập Google Drive bài tập
+                </a>
+            </div>
+
+            <div class="tasks-stack">
+
+                <!-- Task 1 -->
+                <div class="task-block" id="task1">
+                    <div class="task-header-meta">
+                        <div class="task-title-group">
+                            <span class="task-badge">Nhiệm vụ 1</span>
+                            <h3>Nhiệm vụ 1: Quản lý tệp và thư mục</h3>
+                        </div>
+                        <span class="task-number">01</span>
+                    </div>
+                    <div class="task-grid-summary">
+                        <div class="summary-column">
+                            <h4>Mục tiêu bài học</h4>
+                            <p>Hiểu sâu cách cấu trúc và tổ chức không gian số khoa học trên hệ điều hành. Nắm rõ các quy tắc đặt tên tệp tối ưu, thao tác quản lý, di chuyển, sao lưu dữ liệu an toàn để tránh thất lạc tài liệu học tập.</p>
+                        </div>
+                        <div class="summary-column">
+                            <h4>Bài học đúc kết</h4>
+                            <p>Kỷ luật trong tổ chức tệp tin phản ánh tư duy ngăn nắp của người làm nghiên cứu. Thư mục gọn gàng giúp nâng cao tốc độ định vị thông tin gấp nhiều lần khi thực hiện các dự án nhóm đồ sộ.</p>
+                        </div>
+                    </div>
+
+                    <!-- Task 1 Interactive File Tree & Stepper -->
+                    <div class="task1-container">
+                        <div class="file-tree-card">
+                            <h4>Sơ đồ cấu trúc thư mục thực hành</h4>
+                            <div class="tree-node tree-root"><i class="fa-solid fa-hard-drive"></i> New Volume (E:)</div>
+                            <div class="tree-node tree-folder" style="margin-left: 1.5rem;"><i class="fa-solid fa-folder-open"></i> ThucHanh_NguyenPhuongLinh</div>
+                            <div class="tree-node tree-folder" style="margin-left: 3rem;"><i class="fa-solid fa-folder"></i> TaiLieu</div>
+                            <div class="tree-node tree-file" style="margin-left: 4.5rem;"><i class="fa-regular fa-file-lines"></i> GhiChuQuanTrong.txt</div>
+                        </div>
+
+                        <div class="stepper-container">
+                            <div class="stepper-header">
+                                <span class="step-indicator" id="stepIndicator">BƯỚC 1 / 12</span>
+                                <span style="font-size: 0.8rem; color: var(--text-muted);">Mô Phỏng Trình Tự Các Bước</span>
+                            </div>
+                            <div class="step-content">
+                                <h5 id="stepTitle">Mở File Explorer trên Windows</h5>
+                                <p id="stepDesc">Sử dụng tổ hợp phím tắt nhanh hoặc tương tác nhấp chọn trực quan biểu tượng thư mục màu vàng ngay trên thanh tác vụ chính của màn hình Windows.</p>
+                                <div class="step-mockup" id="stepMockup">Phím tắt: [Windows + E] -> Cửa sổ File Explorer xuất hiện</div>
+                            </div>
+                            <div class="stepper-controls">
+                                <button class="btn-step" id="prevStepBtn" onclick="moveStep(-1)" disabled>Trước</button>
+                                <button class="btn-step" id="nextStepBtn" onclick="moveStep(1)">Sau</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task 2 -->
+                <div class="task-block" id="task2">
+                    <div class="task-header-meta">
+                        <div class="task-title-group">
+                            <span class="task-badge">Nhiệm vụ 2</span>
+                            <h3>Nhiệm vụ 2: Tìm kiếm & đánh giá thông tin</h3>
+                        </div>
+                        <span class="task-number">02</span>
+                    </div>
+                    <div class="task-grid-summary">
+                        <div class="summary-column">
+                            <h4>Mục tiêu bài học</h4>
+                            <p>Khai thác thông tin học thuật tinh nhuệ bằng các toán tử nâng cao trên Google Scholar và cơ sở dữ liệu số. Thẩm định toàn diện độ tin cậy của tài liệu khoa học thông qua uy tín tác giả, nhà xuất bản, phương pháp nghiên cứu và tính cập nhật.</p>
+                        </div>
+                        <div class="summary-column">
+                            <h4>Bài học đúc kết</h4>
+                            <p>Đãi cát tìm vàng giữa bão thông tin số đòi hỏi tinh thần hoài nghi khoa học. Phân tích định lượng và đánh giá độ uy tín từng nguồn tham chiếu giúp xây dựng nền móng lập luận học thuật vững vàng.</p>
+                        </div>
+                    </div>
+
+                    <!-- Task 2 Database Table with Detailed Reviews -->
+                    <h5 style="font-size: 1.1rem; color: #fff; margin-bottom: 1rem;"><i class="fa-solid fa-list-check" style="color: var(--cosmic-blue); margin-right: 8px;"></i> Kết quả thẩm định 10 nguồn tài liệu về Ứng dụng AI trong giáo dục</h5>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>STT</th>
+                                    <th>Tài liệu nghiên cứu</th>
+                                    <th>Tác giả / NXB</th>
+                                    <th>Phương pháp</th>
+                                    <th>Tóm tắt nhận định & Trích xuất học thuật</th>
+                                    <th>Độ tin cậy</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>1</td>
+                                    <td>Ứng dụng AI trong học tiếng Anh</td>
+                                    <td>Đại học Đà Nẵng</td>
+                                    <td>Khảo sát định lượng</td>
+                                    <td class="td-summary">Phân tích thực trạng sinh viên sư phạm ngoại ngữ sử dụng AI để cải thiện từ vựng, ngữ pháp. Phương pháp khảo sát chuẩn mực. <br><a class="btn-table-link" href="#">Liên kết bài báo</a></td>
+                                    <td><span class="rating-star">★★★★★</span> (5/5)</td>
+                                </tr>
+                                <tr>
+                                    <td>2</td>
+                                    <td>Ứng dụng trí tuệ nhân tạo học y khoa</td>
+                                    <td>Phạm Công Vũ</td>
+                                    <td>Phân tích hệ thống</td>
+                                    <td class="td-summary">Nghiên cứu mô hình ngôn ngữ lớn ứng dụng trong chẩn đoán lâm sàng ảo và học tập mô phỏng trong y khoa. Độ chính xác cao. <br><a class="btn-table-link" href="#">Liên kết bài báo</a></td>
+                                    <td><span class="rating-star">★★★★★</span> (5/5)</td>
+                                </tr>
+                                <tr>
+                                    <td>3</td>
+                                    <td>Kỷ yếu hội thảo AI trong giáo dục</td>
+                                    <td>HUFLIT</td>
+                                    <td>Hội thảo khoa học</td>
+                                    <td class="td-summary">Nhận diện cơ hội, thách thức và xu hướng ứng dụng AI trên quy mô giáo dục phổ thông. Thông tin chất lượng cao, có tính thời sự.<br><a class="btn-table-link" href="https://hanoimoi.vn/nhan-dien-co-hoi-thach-thuc-va-huong-di-cua-ai-voi-giao-duc-pho-thong-715858.html" target="_blank">Xem nguồn</a></td>
+                                    <td><span class="rating-star">★★★★☆</span> (4/5)</td>
+                                </tr>
+                                <tr>
+                                    <td>4</td>
+                                    <td>Ứng dụng AI học tập & nghiên cứu</td>
+                                    <td>Vinabook</td>
+                                    <td>Tài liệu đào tạo</td>
+                                    <td class="td-summary">Tài liệu tập huấn chuyên đề ứng dụng trí tuệ nhân tạo trong học tập cá nhân và nghiên cứu khoa học một cách có định hướng.<br><a class="btn-table-link" href="https://ai.vinabook.edu.vn/tap-huan-chuyen-de-ung-dung-tri-tue-nhan-tao-ai-trong-hoc-tap-va-nghien-cuu-khoa-hoc/" target="_blank">Xem nguồn</a></td>
+                                    <td><span class="rating-star">★★★★☆</span> (4/5)</td>
+                                </tr>
+                                <tr>
+                                    <td>5</td>
+                                    <td>Tác động AI giáo dục đại học (UEH)</td>
+                                    <td>UEH</td>
+                                    <td>Phân tích học thuật</td>
+                                    <td class="td-summary">Đánh giá tác động của các chatbot AI đối với năng lực tư duy phản biện và khả năng viết học thuật của sinh viên đại học.<br><a class="btn-table-link" href="https://www.asian-efl-journal.com" target="_blank">Xem nguồn</a></td>
+                                    <td><span class="rating-star">★★★★☆</span> (4/5)</td>
+                                </tr>
+                                <tr>
+                                    <td>6</td>
+                                    <td>AI ĐHQGHN trong giáo dục đại học</td>
+                                    <td>VNU</td>
+                                    <td>Báo cáo trường học</td>
+                                    <td class="td-summary">Đại học Giáo dục (VNU) tiên phong nghiên cứu và ứng dụng AI trên nền tảng khoa học về sự học, giúp cá nhân hóa lộ trình học.<br><a class="btn-table-link" href="https://education.vnu.edu.vn/tin-tuc/truong-dai-hoc-giao-duc-hqghn-tien-phong-nghien-cuu-ung-dung-ai-trong-giao-duc-tren-nen-tang-khoa-hoc-ve-hoc-tap/?hitcount=0" target="_blank">Xem nguồn</a></td>
+                                    <td><span class="rating-star">★★★★☆</span> (4/5)</td>
+                                </tr>
+                                <tr>
+                                    <td>7</td>
+                                    <td>Hội thảo AI: Giáo dục nhân văn</td>
+                                    <td>VNU – USSH</td>
+                                    <td>Thảo luận chuyên sâu</td>
+                                    <td class="td-summary">Đề xuất phát triển năng lực AI cho người học hướng tới một nền giáo dục nhân văn và sáng tạo trong thời đại số hóa.<br><a class="btn-table-link" href="https://vista.gov.vn/vi/news/khoa-hoc-nhan-van/phat-trien-nang-luc-ai-cho-nguoi-hoc-huong-toi-nen-giao-duc-nhan-van-va-sang-tao-12202.html" target="_blank">Xem nguồn</a></td>
+                                    <td><span class="rating-star">★★★☆☆</span> (3/5)</td>
+                                </tr>
+                                <tr>
+                                    <td>8</td>
+                                    <td>Ứng dụng AI đào tạo người học ULIS</td>
+                                    <td>Nhân dân / USSH</td>
+                                    <td>Báo chí tổng hợp</td>
+                                    <td class="td-summary">Tổng thuật hoạt động của dự án phát triển năng lực trí tuệ nhân tạo cho người học tại Trường Đại học KHXH&NV.<br><a class="btn-table-link" href="https://sim.ussh.vnu.edu.vn/vi/news/hoat-dong-cua-du-an/hoi-thao-phat-trien-nang-luc-tri-tue-nhan-tao-ai-cho-nguoi-hoc-tai-truong-dai-hoc-khoa-hoc-xa-hoi-va-nhan-van-620.html" target="_blank">Xem nguồn</a></td>
+                                    <td><span class="rating-star">★★★☆☆</span> (3/5)</td>
+                                </tr>
+                                <tr>
+                                    <td>9</td>
+                                    <td>AI trong giảng dạy đại học</td>
+                                    <td>Vietnam.vn</td>
+                                    <td>Báo chí thời sự</td>
+                                    <td class="td-summary">Bài viết của Báo Nhân Dân đăng lại trên Vietnam.vn khẳng định việc ứng dụng AI trong giảng dạy là xu hướng tất yếu trong tương lai.<br><a class="btn-table-link" href="https://nhandan.vn/ung-dung-ai-trong-giang-day-dai-hoc-xu-huong-tat-yeu-trong-tuong-lai-post920385.html" target="_blank">Xem nguồn</a></td>
+                                    <td><span class="rating-star">★★★★☆</span> (4/5)</td>
+                                </tr>
+                                <tr>
+                                    <td>10</td>
+                                    <td>Thực tiễn ứng dụng AI ở VN</td>
+                                    <td>VNU / VTV.vn</td>
+                                    <td>Tổng hợp thông tin</td>
+                                    <td class="td-summary">Báo cáo thực trạng ứng dụng AI tại Việt Nam, nêu rõ cơ hội đổi mới giảng dạy và những thách thức về hạ tầng số.<br><a class="btn-table-link" href="https://vtv.vn/cong-nghe/thuc-tien-ung-dung-ai-trong-giao-duc-tai-viet-nam-co-hoi-thach-thuc-va-hanh-trinh-doi-moi-20250612125504105.htm" target="_blank">Xem nguồn</a></td>
+                                    <td><span class="rating-star">★★★☆☆</span> (3/5)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Task 3 -->
+                <div class="task-block" id="task3">
+                    <div class="task-header-meta">
+                        <div class="task-title-group">
+                            <span class="task-badge">Nhiệm vụ 3</span>
+                            <h3>Nhiệm vụ 3: Viết Prompt hiệu quả</h3>
+                        </div>
+                        <span class="task-number">03</span>
+                    </div>
+                    <div class="task-grid-summary">
+                        <div class="summary-column">
+                            <h4>Mục tiêu bài học</h4>
+                            <p>Nắm vững tư duy thiết kế kỹ thuật câu lệnh có tính cấu trúc. Học cách chuyển hóa ngôn ngữ tự nhiên thành một hệ thống câu lệnh có bối cảnh giả lập, giới hạn dữ liệu đầu ra và định hình rõ phong cách lập luận chuyên môn.</p>
+                        </div>
+                        <div class="summary-column">
+                            <h4>Bài học đúc kết</h4>
+                            <p>AI là một tấm gương phản chiếu năng lực tư duy của người hỏi. Khi chúng ta đưa vào một câu lệnh có cấu trúc sắc sảo và rõ ràng, chất lượng kết quả phản hồi học thuật từ AI sẽ gia tăng vượt bậc.</p>
+                        </div>
+                    </div>
+
+                    <!-- Task 3 Interactive Compare Tabs & Chat Sim -->
+                    <h5 style="font-size: 1.1rem; color: #fff; margin-bottom: 0.5rem;"><i class="fa-solid fa-code-compare" style="color: var(--cosmic-purple); margin-right: 8px;"></i> Trình so sánh 3 cấp độ Prompt tối ưu học thuật</h5>
+                    <div class="prompt-tabs">
+                        <button class="tab-trigger active" onclick="switchPromptTab(1)">Tác vụ 1: Tóm tắt bài đọc (Lợi ích học ngoại ngữ)</button>
+                        <button class="tab-trigger" onclick="switchPromptTab(2)">Tác vụ 2: Giải thích khái niệm (Tâm lý học hành vi)</button>
+                        <button class="tab-trigger" onclick="switchPromptTab(3)">Tác vụ 3: Tạo bộ câu hỏi ôn tập (Tâm lý học hành vi)</button>
+                    </div>
+
+                    <div class="compare-grid" id="promptCompareArea">
+                        <!-- Content dynamically loaded via JS below -->
+                    </div>
+                </div>
+
+                <!-- Task 4 -->
+                <div class="task-block" id="task4">
+                    <div class="task-header-meta">
+                        <div class="task-title-group">
+                            <span class="task-badge">Nhiệm vụ 4</span>
+                            <h3>Nhiệm vụ 4: Hợp tác trực tuyến</h3>
+                        </div>
+                        <span class="task-number">04</span>
+                    </div>
+                    <div class="task-grid-summary">
+                        <div class="summary-column">
+                            <h4>Mục tiêu bài học</h4>
+                            <p>Làm chủ kỹ năng điều phối dự án và truyền thông trong làm việc nhóm trực tuyến. Phối hợp nhịp nhàng các nền tảng Trello, Google Docs và MS Teams để cùng nhau tháo gỡ khó khăn về thời gian và địa lý.</p>
+                        </div>
+                        <div class="summary-column">
+                            <h4>Bài học đúc kết</h4>
+                            <p>Hiệu suất nhóm số không nằm ở sự phô trương kỹ thuật mà nằm ở sự thấu hiểu quy trình cộng tác. Thiết lập thói quen ghi chú cẩn mật và duy trì tần suất họp nhóm định kỳ chính là nền tảng giải quyết triệt để sự chồng chéo công việc.</p>
+                        </div>
+                    </div>
+
+                    <!-- Task 4 Process Timeline & Conflict Table -->
+                    <div class="task4-grid">
+                        <div class="collaboration-map">
+                            <h5 style="color: #fff;"><i class="fa-solid fa-timeline" style="color: var(--cosmic-blue); margin-right: 6px;"></i> Hệ thống hóa quy trình dự án cá nhân hóa học tiếng Trung</h5>
+                            <div class="tool-node">
+                                <i class="fa-brands fa-trello"></i>
+                                <div>
+                                    <h5>Quản Trị Tiến Độ Đồng Bộ (Trello)</h5>
+                                    <p>Thiết lập danh sách bảng công việc, chia nhỏ đầu việc cụ thể và giám sát chặt chẽ deadline cá nhân trong nhóm.</p>
+                                </div>
+                            </div>
+                            <div class="tool-node">
+                                <i class="fa-regular fa-file-word"></i>
+                                <div>
+                                    <h5>Đồng Biên Soạn Thực Tế (Google Docs)</h5>
+                                    <p>Tương tác viết báo cáo chung. Lắng nghe và xử lý trực tiếp phản hồi của các thành viên (như các bình luận sửa lỗi của Linh Linh và Nguyễn Nga).</p>
+                                </div>
+                            </div>
+                            <div class="tool-node">
+                                <i class="fa-solid fa-video"></i>
+                                <div>
+                                    <h5>Tranh Biện & Duy Trì Họp Nhóm (MS Teams)</h5>
+                                    <p>Tổ chức các buổi họp nhóm trực tuyến ghi nhận ý kiến lúc 9:39 PM, thảo luận giải pháp tháo gỡ khó khăn về tài liệu dịch thuật tiếng Trung.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="collaboration-details">
+                            <h4>Báo cáo chi tiết: Khó khăn & Giải pháp thực tế</h4>
+                            <table class="collab-table">
+                                <thead>
+                                    <tr>
+                                        <th>Khó khăn đối mặt</th>
+                                        <th>Giải pháp khắc phục</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>Chưa quen phân chia khối lượng công việc, dễ dẫn đến trễ deadline nhóm.</td>
+                                        <td>Chủ động trao đổi thường nhật với các thành viên để thống nhất lộ trình làm việc rõ ràng.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Sự chồng chéo công việc xảy ra do luồng truyền thông bị gián đoạn.</td>
+                                        <td>Sử dụng Trello cập nhật trạng thái liên tục và đặt quy tắc đặt tên văn bản chuẩn hóa.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Tài liệu chuyên ngành tiếng Trung chứa nhiều thuật ngữ công nghệ phức tạp.</td>
+                                        <td>Dành thời gian nghiên cứu sâu, xây dựng bảng chú giải thuật ngữ chung để cả nhóm cùng tra cứu.</td>
+                                    </tr>
+                                    <tr>
+                                        <td>Trở ngại trong việc phối hợp thời gian biểu làm việc trực tuyến của các thành viên.</td>
+                                        <td>Lên lịch cố định trên MS Teams, phân bổ quỹ thời gian hợp lý giữa tự học và nghiên cứu nhóm.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task 5 -->
+                <div class="task-block" id="task5">
+                    <div class="task-header-meta">
+                        <div class="task-title-group">
+                            <span class="task-badge">Nhiệm vụ 5</span>
+                            <h3>Nhiệm vụ 5: Sáng tạo nội dung với AI</h3>
+                        </div>
+                        <span class="task-number">05</span>
+                    </div>
+                    <div class="task-grid-summary">
+                        <div class="summary-column">
+                            <h4>Mục tiêu bài học</h4>
+                            <p>Sáng tạo nội dung đa phương tiện bằng mô hình đồng sáng tạo "Người và Máy" (Human-AI Co-creation). Kết hợp đồng thời năng lực sáng tạo của 3 hệ thống trí tuệ nhân tạo chuyên biệt để tạo ra bộ slide thuyết trình văn hóa đỉnh cao.</p>
+                        </div>
+                        <div class="summary-column">
+                            <h4>Bài học đúc kết</h4>
+                            <p>AI là một trợ lý tuyệt vời để phá vỡ áp lực tư duy ban đầu, nhưng sự tinh tế trong việc sắp xếp khoảng trống, định dạng typography, cảm nhận nhịp điệu kể chuyện và kiểm chứng tính xác thực lịch sử vẫn mãi là đặc quyền của con người.</p>
+                        </div>
+                    </div>
+
+                    <!-- Task 5 Timeline & Detail Workflow -->
+                    <div class="pipeline-flow">
+                        <div class="pipeline-card">
+                            <h5>Giai đoạn 1: Văn bản</h5>
+                            <p>Sử dụng <strong>Google Gemini</strong> xây dựng đề cương 5 chương học thuật dựa trên vai diễn Học giả ẩm thực.</p>
+                        </div>
+                        <div class="pipeline-card">
+                            <h5>Giai đoạn 2: Hình ảnh</h5>
+                            <p>Sử dụng <strong>DALL-E 3</strong> thiết kế tranh tĩnh vật món Vịt quay Bắc Kinh 3D kết hợp thư pháp.</p>
+                        </div>
+                        <div class="pipeline-card">
+                            <h5>Giai đoạn 3: Bố cục</h5>
+                            <p>Sử dụng <strong>Canva AI</strong> định hình phong cách thiết kế lưới và tông màu chủ đạo trang nhã.</p>
+                        </div>
+                        <div class="pipeline-card human">
+                            <h5>Bước 4: Con người</h5>
+                            <p>Phương Linh hiệu đính sử học, xử lý lỗi rác đồ họa thư pháp và tinh chỉnh khoảng cách dòng 1.25.</p>
+                        </div>
+                    </div>
+
+                    <div class="deep-case-study">
+                        <h4>Báo cáo chuyên sâu: Dự án "Tinh hoa Ẩm thực Trung Hoa" (Bát Đại Lục Vị)</h4>
+                        <div class="study-grid">
+                            <div class="study-box">
+                                <h5>1. Giai đoạn thiết lập nội dung học thuật (Google Gemini)</h5>
+                                <p><strong>Prompt phân vai:</strong> "Hãy đóng vai là một Chuyên gia Nghiên cứu Văn hóa Ẩm thực Á Đông và một Giám đốc Sáng tạo Nội dung xuất sắc... Hãy lập một dàn ý cấu trúc gồm 5 phần lớn..."</p>
+                                <p><strong>Kết quả cấu trúc 5 chương tinh lọc:</strong><br>
+                                    • <em>Chương 1: Khởi Nguyên Âm Dương</em> (Giải thích triết lý cân bằng nhiệt độ trong thực phẩm, ví dụ: dưa chuột/đậu phụ thuộc tính Âm hòa hợp cùng thịt cừu thuộc tính Dương).<br>
+                                    • <em>Chương 2: Bát Đại Hệ Phái</em> (Giới thiệu các trường phái: Tứ Xuyên, Quảng Đông, Giang Tô, Sơn Đông, Phúc Kiến, Hồ Nam, Chiết Giang, An Huy).<br>
+                                    • <em>Chương 3: Y Thực Đồng Nguyên</em> (Lý giải triết lý món ăn cũng là phương thuốc trị bệnh của y học Đông phương cổ).<br>
+                                    • <em>Chương 4: Mỹ Vị Nhân Gian</em> (Phân tích quy trình chế biến công phu của món Vịt quay Bắc Kinh và Đậu phụ Ma Bà).<br>
+                                    • <em>Chương 5: Vũ Điệu Hóa Hợp</em> (Tổng kết xu hướng giao thoa văn hóa ẩm thực hiện đại).
+                                </p>
+                            </div>
+                            <div class="study-box">
+                                <h5>2. Thách thức kỹ thuật hình ảnh & Dấu ấn Con người</h5>
+                                <p><strong>Prompt tạo hình ảnh (DALL-E 3):</strong> "A cinematic, high-end photography of traditional Chinese food Peking Duck, served on an elegant imperial ceramic plate. In the background, subtle elements of ancient Chinese painting with misty mountains and calligraphy..."</p>
+                                <p><strong>Hiện tượng lỗi AI & Cách khắc phục:</strong> Hình ảnh DALL-E trả về vô cùng sống động nhưng phần chữ thư pháp Hán tự ở hình nền bị lỗi nghiêm trọng (các nét chữ bị méo mó, biến dạng thành các ký tự vô nghĩa). Mình đã chủ động đưa ảnh vào phần mềm đồ họa chuyên dụng để tẩy xóa, làm sạch các chi tiết lỗi để đảm bảo sự tôn trọng cao nhất đối với chữ viết dân tộc.</p>
+                                <p><strong>Kiểm định tri thức sử học:</strong> AI thường có xu hướng "ảo giác", gán ghép sai mốc thời gian ra đời của các món ăn. Mình đã tiến hành tra cứu thủ công, bổ sung các điển tích chính xác liên quan đến Từ Hy Thái Hậu và Hoàng đế Càn Long nhằm bảo chứng cho tính học thuật nghiêm túc của báo cáo.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Task 6 -->
+                <div class="task-block" id="task6">
+                    <div class="task-header-meta">
+                        <div class="task-title-group">
+                            <span class="task-badge">Nhiệm vụ 6</span>
+                            <h3>Nhiệm vụ 6: AI có trách nhiệm</h3>
+                        </div>
+                        <span class="task-number">06</span>
+                    </div>
+                    <div class="task-grid-summary">
+                        <div class="summary-column">
+                            <h4>Mục tiêu bài học</h4>
+                            <p>Ý thức rõ các chuẩn mực đạo đức số và quy tắc liêm chính học thuật. Tìm hiểu sâu sắc định hướng giáo dục đổi mới của ĐHQGHN để xây dựng bộ quy tắc ứng xử công bằng, minh bạch với các hệ thống Trí tuệ nhân tạo.</p>
+                        </div>
+                        <div class="summary-column">
+                            <h4>Bài học đúc kết</h4>
+                            <p>AI là một công cụ bổ trợ tuyệt vời giúp thăng hoa năng lực tư duy, nhưng danh dự và tiếng nói độc bản của một học giả chân chính nằm ở sự liêm chính, minh bạch trong suốt hành trình học thuật.</p>
+                        </div>
+                    </div>
+
+                    <!-- Task 6 Golden Rules Checklist -->
+                    <h5 style="font-size: 1.1rem; color: #fff; margin-bottom: 1rem;"><i class="fa-solid fa-scale-balanced" style="color: var(--cosmic-blue); margin-right: 8px;"></i> Bộ nguyên tắc ứng xử học thuật số của Phương Linh</h5>
+                    <div class="principles-grid">
+                        <div class="principle-item">
+                            <span class="principle-num">01</span>
+                            <div class="principle-body">
+                                <h5>Trợ lý, không thay thế</h5>
+                                <p>Sử dụng AI để khơi mở ý tưởng ban đầu, tuyệt đối không để công cụ làm mòn khả năng suy luận phản biện của bản thân.</p>
+                            </div>
+                        </div>
+                        <div class="principle-item">
+                            <span class="principle-num">02</span>
+                            <div class="principle-body">
+                                <h5>Nguyên tắc kiểm chứng đa nguồn</h5>
+                                <p>Tuyệt đối không tin cậy vô điều kiện kết quả đầu ra của AI; luôn kiểm chứng thông tin dựa trên sách chuyên khảo uy tín.</p>
+                            </div>
+                        </div>
+                        <div class="principle-item">
+                            <span class="principle-num">03</span>
+                            <div class="principle-body">
+                                <h5>Minh bạch sử dụng</h5>
+                                <p>Chủ động ghi nhận sự đóng góp của các chatbot AI (ChatGPT, Gemini) trong phần kết của các slide thuyết trình học thuật.</p>
+                            </div>
+                        </div>
+                        <div class="principle-item">
+                            <span class="principle-num">04</span>
+                            <div class="principle-body">
+                                <h5>Tôn trọng bản quyền tác giả</h5>
+                                <p>Nhận thức rõ vùng xám pháp lý khi AI được huấn luyện dựa trên tác phẩm hội họa của các nghệ sĩ thế giới để ứng xử tử tế.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Deep Reflections / Summary Section -->
+    <section class="reflection-section" id="reflection">
+        <div class="container">
+            <div class="reflection-wrapper">
+                <div class="reflection-content">
+                    <span class="badge" style="display: block; margin: 0 auto 1rem auto;">Nhìn Lại Chặng Đường</span>
+                    <h3>Báo Cáo Tổng Kết Dự Án Cá Nhân</h3>
+                    <p style="max-width: 800px; margin: 0 auto; text-align: center; color: var(--text-muted); font-weight: 300;">
+                        Sau hành trình một học kỳ nghiên cứu nghiêm túc với học phần Nhập môn Công nghệ số và AI, Phương Linh đã đúc rút được những bài học sâu sắc thông qua việc đối diện trực tiếp với những thuận lợi và khó khăn thực tế.
+                    </p>
+                    <div class="reflection-subgrid">
+                        <div class="reflection-card">
+                            <h4><i class="fa-regular fa-face-smile"></i> Thuận Lợi Gặt Hái</h4>
+                            <ul>
+                                <li><strong>Hệ sinh thái số hiện đại:</strong> Được tiếp cận trực tiếp với các mô hình ngôn ngữ lớn mạnh mẽ để phục vụ học tập hiệu quả.</li>
+                                <li><strong>Đổi mới giáo dục của ULIS:</strong> Chương trình thiết kế khoa học, có định hướng rõ ràng cho sinh viên ngoại ngữ thích ứng với kỷ nguyên trí tuệ nhân tạo.</li>
+                                <li><strong>Năng lực tự học tiến bộ:</strong> Tự tin làm chủ các công cụ cộng tác nhóm và hiểu rõ cách viết prompt chuyên sâu phục vụ thực hành ngôn ngữ.</li>
+                            </ul>
+                        </div>
+                        <div class="reflection-card">
+                            <h4><i class="fa-regular fa-face-frown"></i> Khó Khăn Đối Mặt</h4>
+                            <ul>
+                                <li><strong>Ảo giác thông tin của AI:</strong> Hệ thống đôi khi tự bịa ra các điển tích lịch sử, đòi hỏi việc tra cứu đối chứng vô cùng kỹ lưỡng.</li>
+                                <li><strong>Lỗi kết xuất chữ Hán:</strong> Các mô hình tạo ảnh thường bị lỗi hiển thị chữ viết Trung Quốc, buộc mình phải chỉnh sửa hậu kỳ thủ công.</li>
+                                <li><strong>Sự khác biệt về tốc độ số:</strong> Ban đầu, việc đồng bộ hóa tiến độ làm việc nhóm trực tuyến trên Trello còn đôi chút chậm trễ.</li>
+                            </ul>
+                        </div>
+                        <div class="reflection-card">
+                            <h4><i class="fa-solid fa-graduation-cap"></i> Bài Học Quý Giá</h4>
+                            <ul>
+                                <li><strong>Con người là gốc rễ:</strong> Công nghệ là trợ lý đắc lực giải phóng kỹ thuật, nhưng con người mới là tổng đạo diễn thổi hồn vào tác phẩm.</li>
+                                <li><strong>Vệ sinh không gian số:</strong> Một cây thư mục tệp tin khoa học chính là nền tảng khởi đầu cho một tư duy nghiên cứu mạch lạc.</li>
+                                <li><strong>Kiên định sự liêm chính:</strong> Sử dụng công nghệ thông minh, có trách nhiệm đạo đức giúp chúng ta nâng tầm năng lực tự thân thay vì trở nên lười biếng.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>Trang Portfolio này được xây dựng thủ công bằng cả tình yêu số hóa <span class="footer-heart">♥</span> của Phương Linh</p>
+            <p>Nguyễn Phương Linh • MSV: 25041696 • Khoa Ngôn ngữ và Văn hoá Trung Quốc</p>
+            <p>Trường Đại học Ngoại ngữ - Đại học Quốc gia Hà Nội (ULIS - VNU)</p>
+            <p style="font-size: 0.8rem; margin-top: 1.5rem; opacity: 0.4;">&copy; 2026 PhuongLinh. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- Scroll To Top Button -->
+    <button class="btn-top" id="scrollTopBtn" onclick="scrollToTop()">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // Starfield dynamic background logic
+        const canvas = document.getElementById('starfield');
+        const ctx = canvas.getContext('2d');
+        let stars = [];
+        const numStars = 90;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+            initStars();
+        }
+
+        class Star {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 1.5;
+                this.alpha = Math.random();
+                this.speed = Math.random() * 0.015 + 0.003;
+                this.growing = Math.random() > 0.5;
+            }
+
+            draw() {
+                ctx.fillStyle = `rgba(129, 140, 248, ${this.alpha})`;
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            update() {
+                if (this.growing) {
+                    this.alpha += this.speed;
+                    if (this.alpha >= 0.85) this.growing = false;
+                } else {
+                    this.alpha -= this.speed;
+                    if (this.alpha <= 0.1) this.growing = true;
+                }
+            }
+        }
+
+        function initStars() {
+            stars = [];
+            for (let i = 0; i < numStars; i++) {
+                stars.push(new Star());
+            }
+        }
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            stars.forEach(star => {
+                star.update();
+                star.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+
+        window.addEventListener('resize', resizeCanvas);
+        window.addEventListener('DOMContentLoaded', () => {
+            resizeCanvas();
+            animate();
+            renderPromptTabContent(1); // Load default prompt comparison
+        });
+
+        // Sticky navigation and scroll top appearance
+        window.addEventListener('scroll', () => {
+            const header = document.getElementById('header');
+            const scrollTopBtn = document.getElementById('scrollTopBtn');
+            
+            if (window.scrollY > 60) {
+                header.style.padding = '0.6rem 0';
+                header.style.background = 'rgba(15, 23, 42, 0.9)';
+            } else {
+                header.style.padding = '1.2rem 0';
+                header.style.background = 'rgba(15, 23, 42, 0.7)';
+            }
+
+            if (window.scrollY > 400) {
+                scrollTopBtn.classList.add('show');
+            } else {
+                scrollTopBtn.classList.remove('show');
+            }
+        });
+
+        // Mobile menu toggle
+        const menuToggle = document.getElementById('menuToggle');
+        const navbar = document.getElementById('navbar');
+        menuToggle.addEventListener('click', () => {
+            navbar.classList.toggle('show');
+            const icon = menuToggle.querySelector('i');
+            icon.className = navbar.classList.contains('show') ? 'fa-solid fa-times' : 'fa-solid fa-bars';
+        });
+
+        // Close menu on link click
+        navbar.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navbar.classList.remove('show');
+                menuToggle.querySelector('i').className = 'fa-solid fa-bars';
+            });
+        });
+
+        // Scroll to top execution
+        function scrollToTop() {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Active Link Highlighting
+        const sections = document.querySelectorAll('section');
+        const navLinks = navbar.querySelectorAll('a');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (window.scrollY >= (sectionTop - 250)) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href').includes(current) && current !== '') {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Task 1 Stepper Steps Data
+        const task1Steps = [
+            {
+                title: "1. Khởi động File Explorer",
+                desc: "Phương Linh nhấn tổ hợp phím tắt nhanh hoặc tương tác nhấp chọn trực quan biểu tượng thư mục màu vàng ngay trên thanh tác vụ chính của màn hình Windows.",
+                mockup: "Phím tắt: [Windows + E] -> Khởi chạy cửa sổ Explorer"
+            },
+            {
+                title: "2. Lựa chọn phân vùng lưu trữ",
+                desc: "Từ thanh điều hướng bên trái màn hình, nhấn vào 'This PC'. Quan sát và nhấp đúp vào ổ đĩa không chứa hệ điều hành hệ thống (ổ D hoặc E). Trong điều kiện máy tính chỉ hiển thị ổ C, hãy chủ động điều hướng vào thư mục 'Documents'.",
+                mockup: "Đường dẫn thực hiện: This PC -> New Volume (E:)"
+            },
+            {
+                title: "3. Kiến tạo thư mục dự án cha",
+                desc: "Tìm và nhấp chuột phải tại một vùng trống bất kỳ trên giao diện -> Chọn lệnh 'New' -> Nhấp chuột vào 'Folder'. Thực hiện việc gõ tên chuẩn theo cấu trúc quy định nộp bài.",
+                mockup: "Tên thư mục dự án: ThucHanh_NguyenPhuongLinh"
+            },
+            {
+                title: "4. Truy cập không gian dự án mới",
+                desc: "Tìm thư mục cha vừa khởi tạo trên giao diện thư mục và nhấp đúp chuột trái để truy cập vào sâu bên trong thư mục rỗng.",
+                mockup: "Đường dẫn hiển thị hiện tại: E:\\ThucHanh_NguyenPhuongLinh\\"
+            },
+            {
+                title: "5. Khởi tạo tệp tin ghi chú ban đầu",
+                desc: "Nhấp chuột phải tại vùng trống bên trong thư mục rỗng này -> Chọn lệnh 'New' -> Nhấp chọn định dạng 'Text Document'. Gõ tên tệp tin văn bản mong muốn.",
+                mockup: "Tạo tệp: GhiChu.txt"
+            },
+            {
+                title: "6. Thao tác đổi tên tệp tin hệ thống",
+                desc: "Nhấp chuột phải vào tệp tin 'GhiChu.txt' vừa tạo -> Lựa chọn lệnh 'Rename' trên thanh danh mục đổ xuống (hoặc phím tắt F2). Tiến hành thay đổi tên tệp tin để phục vụ lưu trữ lâu dài.",
+                mockup: "Tên tệp tin mới: GhiChuQuanTrong.txt"
+            },
+            {
+                title: "7. Xây dựng cấu trúc thư mục con",
+                desc: "Để phục vụ lưu trữ phân loại chuyên sâu, tiếp tục nhấp chuột phải tại vùng trống -> Chọn lệnh 'New' -> 'Folder'. Tiến hành gõ tên thư mục con.",
+                mockup: "Thư mục con mới tạo: TaiLieu"
+            },
+            {
+                title: "8. Quy trình Sao chép & Dán (Copy & Paste)",
+                desc: "Nhấp chuột phải vào tệp tin gốc 'GhiChuQuanTrong.txt' -> Chọn lệnh 'Copy' (hoặc nhấn tổ hợp phím tắt nhanh Ctrl + C). Sau đó truy cập vào sâu bên trong thư mục con 'TaiLieu', nhấp chuột phải tại vùng trống -> Chọn 'Paste' (Ctrl + V).",
+                mockup: "Hoàn tất sao chép: Tạo thêm bản sao GhiChuQuanTrong.txt trong thư mục TaiLieu"
+            },
+            {
+                title: "9. Quy trình Di chuyển tệp tin (Cut & Paste)",
+                desc: "Quay trở ra thư mục cha bên ngoài, nhấp chuột phải tạo tệp tin văn bản mới mang tên 'DiChuyen.txt'. Tiếp tục nhấp chuột phải vào tệp này -> Chọn lệnh 'Cut' (Ctrl + X). Truy cập tiếp vào thư mục con 'TaiLieu', nhấp chuột phải tại vùng trống -> Chọn 'Paste' (Ctrl + V).",
+                mockup: "Hoàn tất di chuyển: Tệp gốc biến mất tại vị trí cũ và xuất hiện tại TaiLieu"
+            },
+            {
+                title: "10. Thao tác xóa tệp tin thông thường",
+                desc: "Nhấp chuột phải vào bản sao tệp tin 'GhiChuQuanTrong.txt' nằm bên trong thư mục con 'TaiLieu' -> Nhấp chọn lệnh 'Delete'.",
+                mockup: "Trạng thái: Bản sao tệp tin tạm thời biến mất và được lưu giữ trong Recycle Bin"
+            },
+            {
+                title: "11. Thao tác xóa vĩnh viễn tệp tin",
+                desc: "Để dọn dẹp hệ thống tối ưu, nhấp chuột trái chọn tệp tin 'DiChuyen.txt' -> Giữ tổ hợp phím 'Shift + Delete'. Chọn đồng ý 'Yes' trên cửa sổ cảnh báo hệ thống vừa hiển thị.",
+                mockup: "Trạng thái: Tệp tin biến mất hoàn toàn khỏi ổ đĩa lưu trữ, không qua thùng rác"
+            },
+            {
+                title: "12. Khôi phục dữ liệu từ Thùng rác",
+                desc: "Trở về màn hình Desktop của Windows -> Nhấp đúp biểu tượng 'Recycle Bin' để truy cập. Tìm tệp tin 'GhiChuQuanTrong.txt' đã xóa ở Bước 10 -> Nhấp chuột phải -> Chọn 'Restore'. Tệp lập tức quay lại thư mục con 'TaiLieu'.",
+                mockup: "Khôi phục thành công: Thư mục TaiLieu khôi phục trạng thái chứa GhiChuQuanTrong.txt"
+            }
+        ];
+
+        let currentStep = 0;
+        function updateStepper() {
+            document.getElementById('stepIndicator').innerText = `BƯỚC ${currentStep + 1} / 12`;
+            document.getElementById('stepTitle').innerText = task1Steps[currentStep].title;
+            document.getElementById('stepDesc').innerText = task1Steps[currentStep].desc;
+            document.getElementById('stepMockup').innerText = task1Steps[currentStep].mockup;
+
+            document.getElementById('prevStepBtn').disabled = currentStep === 0;
+            document.getElementById('nextStepBtn').disabled = currentStep === 11;
+        }
+
+        function moveStep(direction) {
+            currentStep += direction;
+            if (currentStep < 0) currentStep = 0;
+            if (currentStep > 11) currentStep = 11;
+            updateStepper();
+        }
+
+        // Task 3 Dynamic Prompt Comparison Data
+        const promptTabsData = {
+            1: [
+                {
+                    level: "Basic (Prompt cơ bản)",
+                    prompt: '"Hãy tóm tắt về lợi ích của việc học ngoại ngữ"',
+                    pros: [
+                        "Dễ dàng khởi tạo nhanh chóng, dễ dàng hiểu từ khóa chủ đạo.",
+                        "Kết quả trả về thường mang tính rập khuôn, các ý bị dàn trải, chưa định rõ trọng tâm phát triển.",
+                        "Trình bày lộn xộn, thiếu cấu trúc gạch đầu dòng khoa học."
+                    ]
+                },
+                {
+                    level: "Improved (Prompt cải tiến)",
+                    prompt: '"Hãy tóm tắt tài liệu này về lợi ích của việc học ngoại ngữ thành 5 ý chính theo dạng gạch đầu dòng. Nội dung cần ngắn gọn, dễ hiểu và tập trung vào các lợi ích nổi bật trong học tập, công việc, giao tiếp và phát triển bản thân. Cuối cùng, hãy đưa ra kết luận ngắn về tầm quan trọng của việc học ngoại ngữ."',
+                    pros: [
+                        "Giới hạn định lượng đầu ra (5 ý) giúp câu trả lời súc tích, tránh lan man.",
+                        "Phân loại vùng thông tin (giao tiếp, học tập, công việc) giúp báo cáo đa dạng góc nhìn.",
+                        "Yêu cầu bổ sung kết luận giúp bài viết tóm tắt có cấu trúc hoàn chỉnh."
+                    ]
+                },
+                {
+                    level: "Advanced (Prompt nâng cao)",
+                    prompt: '"Hãy đóng vai giám đốc điều hành của một công ty đa quốc gia với nhiều năm kinh nghiệm làm việc cùng đối tác quốc tế. Dựa trên góc nhìn của một nhà lãnh đạo doanh nghiệp toàn cầu, hãy viết 1 bài viết truyền cảm hứng khoảng 500 chữ có đủ mở, thân, kết về lợi ích của việc học ngoại ngữ. Lưu ý viết logic, suy nghĩ kĩ, câu từ trau chuốt."',
+                    pros: [
+                        "Kỹ thuật đóng vai (Role-playing) tạo nên một phong cách nói chuyện uyển chuyển, thuyết phục mang tầm vóc lãnh đạo.",
+                        "Đặt bối cảnh kinh tế toàn cầu hóa giúp AI liên kết chặt chẽ lợi ích ngoại ngữ với cơ hội thăng tiến nghề nghiệp thực tế.",
+                        "Đầu ra có văn phong truyền cảm hứng cao độ, câu chữ trau chuốt."
+                    ]
+                }
+            ],
+            2: [
+                {
+                    level: "Basic (Prompt cơ bản)",
+                    prompt: '"Hãy giải thích khái niệm Tâm lí học hành vi"',
+                    pros: [
+                        "Dễ dùng cho người mới bắt đầu.",
+                        "Câu trả lời mang tính sao chép định nghĩa thuần túy, khô khan, cực kỳ khó tiếp cận đối với người ngoài ngành."
+                    ]
+                },
+                {
+                    level: "Improved (Prompt cải tiến)",
+                    prompt: '"Hãy giải thích khái niệm Tâm lí học hành vi bằng ngôn ngữ đơn giản, dễ hiểu và đưa ra 2 ví dụ thực tế trong cuộc sống hằng ngày. Đồng thời, trình bày cách tâm lí học hành vi ảnh hưởng đến suy nghĩ và hành động của con người."',
+                    pros: [
+                        "Ép buộc AI sử dụng từ vựng dễ hiểu, loại bỏ các thuật ngữ mang tính bác học gây khó tiếp thu.",
+                        "Yêu cầu 2 ví dụ cụ thể giúp người đọc liên hệ trực tiếp với đời sống và ghi nhớ sâu sắc khái niệm."
+                    ]
+                },
+                {
+                    level: "Advanced (Prompt nâng cao)",
+                    prompt: '"Hãy đóng vai một nhà tâm lý học có nhiều năm kinh nghiệm nghiên cứu hành vi con người và giải thích khái niệm Tâm lí học hành vi theo cách dễ hiểu nhưng mang tính học thuật. \nYêu cầu:\n- Giải thích khái niệm cốt lõi của tâm lí học hành vi.\n- Phân tích cách môi trường và trải nghiệm ảnh hưởng đến hành vi con người.\n- Đưa ra ví dụ thực tế trong học tập, công việc và mạng xã hội.\n- So sánh hành vi tích cực và tiêu cực dưới góc nhìn tâm lí học hành vi.\n- Kết luận về tầm quan trọng của việc hiểu tâm lí học hành vi trong cuộc sống hiện đại.\nLưu ý: Trình bày rõ ràng theo từng ý và sử dụng ngôn ngữ dễ hiểu, logic."',
+                    pros: [
+                        "Vai diễn chuyên sâu của nhà khoa học mang lại các định nghĩa chuẩn mực.",
+                        "Sử dụng kỹ thuật chia nhỏ yêu cầu buộc AI phân tích đa góc nhìn: từ nguồn gốc môi trường đến so sánh hành vi tích cực/tiêu cực.",
+                        "Hệ thống phân chia rõ ràng giúp thu về một báo cáo nghiên cứu hoàn hảo."
+                    ]
+                }
+            ],
+            3: [
+                {
+                    level: "Basic (Prompt cơ bản)",
+                    prompt: '"Hãy tạo bộ câu hỏi ôn tập về chủ đề Tâm lí học hành vi với 10 câu hỏi ngắn giúp người học ghi nhớ kiến thức cơ bản."',
+                    pros: [
+                        "Có giới hạn số lượng giúp kiểm soát độ dài câu trả lời.",
+                        "Câu hỏi thường nông cạn, không kèm đáp án đối chiếu để người dùng tự chấm điểm năng lực học."
+                    ]
+                },
+                {
+                    level: "Improved (Prompt cải tiến)",
+                    prompt: '"Hãy tạo bộ câu hỏi ôn tập về chủ đề Tâm lí học hành vi gồm 10 câu hỏi ngắn theo mức độ từ dễ đến trung bình. Nội dung cần bao quát khái niệm, đặc điểm, ví dụ thực tế và ảnh hưởng của hành vi con người trong cuộc sống. Mỗi câu hỏi hãy kèm đáp án ngắn gọn để hỗ trợ việc tự ôn tập."',
+                    pros: [
+                        "Yêu cầu có đáp án đi kèm hỗ trợ đắc lực cho hoạt động tự học.",
+                        "Phạm vi kiến thức trải rộng từ định nghĩa lý thuyết đến ứng dụng thực tiễn."
+                    ]
+                },
+                {
+                    level: "Advanced (Prompt nâng cao)",
+                    prompt: '"Hãy đóng vai một giảng viên tâm lí học và tạo bộ câu hỏi ôn tập chuyên sâu về Tâm lí học hành vi. \nYêu cầu:\n- Bao gồm câu hỏi dễ, trung bình và nâng cao.\n- Có cả trắc nghiệm và tự luận.\n- Mỗi câu hỏi cần kèm đáp án ngắn gọn.\n- Nội dung tập trung vào khái niệm, ứng dụng thực tế và phân tích hành vi con người trong cuộc sống hiện đại."',
+                    pros: [
+                        "Phân loại mức độ câu hỏi rõ ràng (Dễ, Trung bình, Khó) kích thích tư duy phát triển.",
+                        "Sự phối hợp giữa câu hỏi trắc nghiệm khách quan và tự luận mở giúp kiểm tra toàn diện cả lý thuyết lẫn khả năng lập luận của học viên."
+                    ]
+                }
+            ]
+        };
+
+        function renderPromptTabContent(tabId) {
+            const data = promptTabsData[tabId];
+            const container = document.getElementById('promptCompareArea');
+            container.innerHTML = ''; // Clear prior entries
+
+            data.forEach((item, index) => {
+                let lvlClass = index === 0 ? 'basic' : index === 1 ? 'improved' : 'advanced';
+                let iconHtml = index === 0 ? '<i class="fa-solid fa-battery-empty"></i>' : index === 1 ? '<i class="fa-solid fa-battery-half"></i>' : '<i class="fa-solid fa-battery-full"></i>';
+                
+                let prosListHtml = '';
+                item.pros.forEach(pro => {
+                    prosListHtml += `<li>${pro}</li>`;
+                });
+
+                let cardHtml = `
+                    <div class="compare-card ${lvlClass}">
+                        <div>
+                            <h6>${iconHtml} ${item.level}</h6>
+                            <p class="compare-prompt">${item.prompt}</p>
+                        </div>
+                        <div class="compare-eval">
+                            <h7>Đánh giá & Phân tích cấu trúc</h7>
+                            <ul>
+                                ${prosListHtml}
+                            </ul>
+                        </div>
+                    </div>
+                `;
+                container.innerHTML += cardHtml;
+            });
+        }
+
+        function switchPromptTab(tabId) {
+            // Update active state on tab buttons
+            document.querySelectorAll('.tab-trigger').forEach((btn, idx) => {
+                btn.classList.toggle('active', idx === (tabId - 1));
+            });
+            renderPromptTabContent(tabId);
+        }
+    </script>
+</body>
+</html>
